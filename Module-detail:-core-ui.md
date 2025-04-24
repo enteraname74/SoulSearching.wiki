@@ -34,18 +34,18 @@ val string: String = strings.mySuperString
 ## Text fields
 Text fields are heavily customized in Soul Searching. The primary way of using them is from a view model, to better handle forms (see `SoulTextFieldHolderImpl` or `SoulDropdownTextFieldHolderImpl` for view model use).
 
-### Color theme
-#### Dynamic theme
+## Color theme
+### Dynamic theme
 Soul Searching has a system for dynamic color theme, depending on covers (music cover, playlist cover...). The `DynamicColorThemeBuilder` object is used to create a dynamic theme.\
 
-#### Accessing the current theme
+### Accessing the current theme
 You can use the following code to access the current theme of the application:
 ```kt
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 
 val primaryColor: Color = SoulSearchingColorTheme.colorScheme.primary
 ```
-### Window size
+## Window size
 To handle multiple size, Soul Searching uses a system of width Threshold to handle UI differently depending on the size of the screen.
 Example:
 ```kt
