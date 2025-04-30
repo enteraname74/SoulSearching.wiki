@@ -1,26 +1,10 @@
 This module contains the desktop application. It holds a single function, used to instantiate the desktop app. 
 
-## Instantiation of the desktop app 
-The `main()` function contains the koin definition and some desktop related logic, like some code to handle screen resize and minimize/maximize logic :
-```kt
-val windowState = rememberWindowState(
-    size = DpSize(
-        width = settings.get(SoulSearchingSettingsKeys.Desktop.WINDOW_WIDTH).dp,
-        height = settings.get(SoulSearchingSettingsKeys.Desktop.WINDOW_HEIGHT).dp
-                + Toolkit.getDefaultToolkit().getScreenInsets(Frame().graphicsConfiguration).top.dp,
-    ),
-    placement = if (settings.get(SoulSearchingSettingsKeys.Desktop.IS_FULLSCREEN)) {
-        WindowPlacement.Fullscreen
-    } else {
-                WindowPlacement.Floating
-    },
-)
-```
-
-All the app is contained in the `SoulSearchingDesktop()` function, from the [[shared-ui|Module detail: shared-ui]] module.
-
 ## Building an executable
-For now, Soul Searching on desktop is only entirely supported with **flatpak**. Because I'm only able to build for Linux distribution, I choose the flatpak format, as it let me bundle the app with some needed dependencies.
+For now, Soul Searching on desktop is only entirely supported with **flatpak**. Because I'm only able to build for Linux distribution, I choose the flatpak format, as it lets me bundle the app with some needed dependencies (in my case, VLC).
+
+### Soul Searching and Proguard
+Proguard is used to optimize the size of the app. The `proguard-rules.pro` file defines which elements the system must keep during the optimization of the app (VLCJ, JAudioTagger,...etc).
 
 ### Building the flatpak release
 You can use the following command to build the flatpak version of the app:
@@ -28,3 +12,12 @@ You can use the following command to build the flatpak version of the app:
 ./gradlew desktopApp:packageFlatpakReleaseDistributable
 ```
 
+This task is a custom task from the `build.gradle.kts` file of this module.
+
+> ⚠️ Before building a new release of the app, be sure to correctly set up the version name of the app in the **io.github.enteraname74.soulsearching.yml** file. 
+> Example, for the 0.12.2 version, the correct path of the `.tar.gz` archive used to build the flatpak is: 
+> ```
+> sources:
+>   - type: archive
+>     path: build/distributions/soulsearching-0.12.2-linux.tar.gz
+> ```
