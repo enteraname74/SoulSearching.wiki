@@ -4,13 +4,15 @@ In this Page, I will explain how the project is structured.
 Soul Searching is divided in multiple **modules** and follows the **Clean Architecture** pattern.
 
 ## Modules
+
+### app
+All the app is in this module (views, UI logic,...).\
+This module also contains the entry point of the Android and Desktop app.\
+More detailed information here: [[app|Module detail: app]]
+
 ### core-ui
 This module contains reusable UI components (more globally, the **design system** of the app) and UI/UX utils (loading manager, color theme manager,...).\
 More detailed information here: [[core-ui|Module detail: core-ui]]
-
-### desktopApp
-The module containing the desktop application. It's a simple module with only a main function used as the entry point of the desktop app. It also contains logic for building the desktop app (notably, the **flaptak** one).\
-More detailed information here: [[desktopApp|Module detail: desktopApp]]
 
 ### domain
 The main part of the application. It contains the **model** of the app, its **use cases**, **repositories interface** and other utils.\
@@ -54,7 +56,3 @@ More detailed information here: [[repository|Module detail: repository]]
 ### shared-di
 The module that contains all the **dependency injection** logic and provides a global **DI module** for the app to abstract all the other module's DI modules.\
 More detailed information here: [[shared-di|Module detail: shared-di]]
-
-### shared-ui
-All the app is in this module (views, UI logic,...). The Android entry point is also in this module.\
-More detailed information here: [[shared-ui|Module detail: shared-ui]]
