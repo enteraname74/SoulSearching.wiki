@@ -1,12 +1,14 @@
-This module contains the desktop application. It holds a single function, used to instantiate the desktop app. 
+All the app is in this module (views, UI logic,...).
+This module also contains the entry point of the Android and Desktop app.
 
-## Building an executable
+## Desktop
+### Building an executable
 For now, Soul Searching on desktop is only entirely supported with **flatpak**. Because I'm only able to build for Linux distribution, I choose the flatpak format, as it lets me bundle the app with some needed dependencies (in my case, VLC).
 
-### Soul Searching and Proguard
+#### Soul Searching Desktop and Proguard
 Proguard is used to optimize the size of the app. The `proguard-rules.pro` file defines which elements the system must keep during the optimization of the app (VLCJ, JAudioTagger,...etc).
 
-### Building the flatpak release
+#### Building the flatpak release
 You can use the following command to build the flatpak version of the app:
 ```
 ./gradlew desktopApp:packageFlatpakReleaseDistributable
