@@ -22,3 +22,19 @@ Currently, there is no notification while a music is playing has the implementat
 - It needs some dependencies installed on the user system
 
 > The last point could be fixed by adding the required dependencies in the flatpak version of the app. However, it's something that will take some time to do and hopefully I will make it work someday.
+
+## PlaybackManager
+This is the class that manages all things related to the playback (player, notification, progress job, ...). It exposes states for the app to listen to and show the relevant information. These states are the combination of the states of all the components of the playback system. The aim is to ensure that all components of the playback are synced correctly.
+
+### PlaybackListManager
+The `PlaybackManager` delegates the work done on the played list to the `PlaybackListManager` to avoid having a huge `PlaybackManager` and keeping it as a synchronizing class between all components of the playback.
+
+## SoulSearchingPlayer
+This interface represents the player of the application. There is an Android and Desktop implementation.
+
+### Android
+The android implementation uses `MediaPlayer`.
+> In the future, an `ExoPlayer` implementation should be done.
+
+### Desktop
+The Desktop implementation uses `Vlcj`.
